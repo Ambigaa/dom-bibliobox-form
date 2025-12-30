@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bibliobox</title>
+    <link rel="stylesheet" href="src/style.css">
+  </head>
+  <body class="bg-[rgb(245,219,160)]">   
+    <header class="bg-[#8f5833] text-white px-5 py-1 text-center text-2xl font-semibold">
+      <div class="max-w-4xl mx-auto px-5 py-3 flex items-center justify-center gap-2">
+        <img src="./logo.png" alt="logo" class="w-8 h-8 rounded-full">
+      
+        <h1 >Bibliobox</h1>
+        </div>
+    </header>
+    <section class="container mx-auto my-4 px-4 flex justify-center">
+        <div id="card" class="w-full max-w-md bg-[#f5e4c5] border border-[#8f5833] p-6 rounded-xl shadow-md">
+            <h2 class="font-semibold text-2xl mb-3 text-center text-stone-800">Welcome to our Book Store</h2>
+            <p class="tex-sm text-center text-gray-600 mb-10">Fill in the details to place your order</p>
+            <form novalidate class=" flex flex-col gap-5" >
+                <div class="flex flex-col">
+                <label class="mb-2 text-sm font-medium ">Visitor Name</label>
+                <input id="visitorName" type="text" placeholder="Enter your name"
+                required   pattern="[A-Za-z\s]+" title="Name should only contain letters"
+                class="border border-stone-600 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-stone-600">
+                <span id="nameError" class="text-red-600 text-sm"></span>
+                </div>
+                <div class="flex flex-col">
+                    <label class="mb-2 text-sm font-medium">Genre</label>
+                <select id="genre" required title="Select your favourite genre" 
+                class="bg-[#f5e4c5] border border-stone-600 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-stone-600">
+                    <option value="">--Select genre--</option>
+                    <option>Fiction</option>
+                    <option>Non-Fiction</option>
+                    <option>Mystery</option>
+                    <option>Fantasy</option>
+                </select>
+                <span id="genreError" class="text-red-600 text-sm"></span>
+                </div>
+                <div class="flex flex-col">
+                <label class="mb-2 text-sm font-medium">Book Name</label>
+                <input id="bookName" type="text" placeholder="Enter the book name"
+                required   pattern="[A-Za-z\s]+" title="Name should only contain letters"
+                class="border border-stone-600 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-stone-600">
+                <span id="bookNameError" class="text-red-600 text-sm"></span>
+                </div>
+                <div class="flex flex-col">
+                <label class="mb-2 text-sm font-medium">Quantity</label>
+                <input id="quantity" type="number"  placeholder="How many books?" min="1" max="10" required
+                class="border border-stone-600 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-stone-600">
+                <span id="quantityError" class="text-red-600 text-sm"></span>
+                </div>
+                <button id="submitBtn" type="submit" class="mt-2 bg-[#8f5833]  text-white py-2 rounded-lg font-medium hover:bg-[#6b4226]  transition active:scale-[0.98]">Submit</button>
+            </form>
+
+            <div id="output"  class="mt-4 text-sm border border-green-600 bg-green-50 px-4 py-5 rounded-lg shadow-sm hidden" style="display:none">
+                <h4 class="text-lg text-center pb-5">Order Confirmed ✅</h4>
+                <p><strong>Visitor Name: </strong><span id="opName"></span></p>
+                <p><strong>Genre: </strong><span id="opGenre"></span></p>
+                <p><strong>Book Name: </strong><span id="opBookName"></span></p>
+                <p><strong>Quantity: </strong><span id="opQuantity"></span></p>
+            </div>
+        </div>
+    </section>
+
+    <script src="src/main.js"></script>
+  </body>
+</html>
